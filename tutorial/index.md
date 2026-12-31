@@ -109,15 +109,17 @@ The second method is the recommended method, because it is cleaner when you have
 
 ### Declare your Component
 
+Pass the class name as the type argument to `@Component`, for example `@Component<MyElement>({...})`. TypeScript cannot infer the class from the configuration object alone. If the class adds methods such as `onConnected()`, omitting the type argument can cause `TS1238` because the inferred `HTMLElement` type lacks those methods.
+
 All components need to use the Component class decorator. Every Component requires a tag name that is kabab case and includes one hyphen(i.e. my-element), and a template URL; the other options are optional. The class also must extend HTMLElement for regular Custom Components. For Custom Components that extend native HTML Elements like `<div>` or `<input>`, [see below](#extending-built-in-elements).
 
 ```Typescript
 import { Component } from "jail-js/decorators";
 
-@Component({
+@Component<MyElement>({
     tagName: "my-element",
-    templateURL: "path/to/template.html"
-    // styleURL: ["path/to/firstStyle.css", "path/to/secondStyle.css", ...]
+    templateUrl: "path/to/template.html",
+    // styleUrl: ["path/to/firstStyle.css", "path/to/secondStyle.css", ...]
 })
 export class MyElement extends HTMLElement {
 
@@ -134,9 +136,9 @@ In the Custom Component v1 spec, 4 functions are listed as being used to react t
 import { Component } from "jail-js/decorators";
 import { IOnConnected, IOnDisconnected, IOnAttributeChanged, IOnAdopted } from "jail-js/interfaces"
 
-@Component({
+@Component<MyElement>({
     tagName: "my-element",
-    templateURL: "path/to/template.html"
+    templateUrl: "path/to/template.html"
 })
 export class MyElement extends HTMLElement implements IOnConnected, IOnDisconnected, IOnAttributeChanged, IOnAdopted {
     onConnected() {
@@ -197,9 +199,9 @@ Which is obviously not what we want. To change how a component deals with DOM Ch
 import { Component } from "jail-js/decorators";
 import { IAttachChildren } from "jail-js/interfaces"
 
-@Component({
+@Component<MyElement>({
     tagName: "my-element",
-    templateURL: "path/to/template.html"
+    templateUrl: "path/to/template.html"
 })
 export class MyElement extends HTMLElement implements IAttachChildren {
     attachChildren() {
@@ -240,9 +242,9 @@ Under the hood, the library will create this function for you. To observe change
 ```Typescript
 import { Component, Attributes } from "jail-js/decorators";
 
-@Component({
+@Component<MyElement>({
     tagName: "my-element",
-    templateURL: "path/to/template.html"
+    templateUrl: "path/to/template.html"
 })
 @Attributes([
     { name: "first-attribute" },
@@ -277,9 +279,9 @@ Of course, if you are watching for changes on these attributes, you will need a 
 import { Component, Attributes } from "jail-js/decorators";
 import { IOnAttributeChanged } from "web-components-library/interfaces";
 
-@Component({
+@Component<MyElement>({
     tagName: "my-element",
-    templateURL: "path/to/template.html"
+    templateUrl: "path/to/template.html"
 })
 @Attributes([
     { name: "first-attribute" },
@@ -306,9 +308,9 @@ The second option is to use the `@AttributeChangedListener` decorator:
 ```Typescript
 import { Component, Attributes, AttributeChangedListener } from "jail-js/decorators";
 
-@Component({
+@Component<MyElement>({
     tagName: "my-element",
-    templateURL: "path/to/template.html"
+    templateUrl: "path/to/template.html"
 })
 @Attributes([
     { name: "first-attribute" },
@@ -372,9 +374,9 @@ For attributes, use the `@Attribute` decorator:
 ```Typescript
 import { Component, Attribute } from "jail-js/decorators";
 
-@Component({
+@Component<MyElement>({
     tagName: "my-element",
-    templateURL: "path/to/template.html"
+    templateUrl: "path/to/template.html"
 })
 export class MyElement extends HTMLElement {
     @Attribute public count: number;
@@ -414,9 +416,9 @@ For getting a single child element:
 ```Typescript
 import { Component, QuerySelector } from "jail-js/decorators";
 
-@Component({
+@Component<MyElement>({
     tagName: "my-element",
-    templateURL: "path/to/template.html"
+    templateUrl: "path/to/template.html"
 })
 export class MyElement extends HTMLElement {
     @QuerySelector("#child") private _child: HTMLDivElement;
@@ -452,9 +454,9 @@ Or to get multiple children:
 ```Typescript
 import { Component, QuerySelectorAll } from "jail-js/decorators";
 
-@Component({
+@Component<MyElement>({
     tagName: "my-element",
-    templateURL: "path/to/template.html"
+    templateUrl: "path/to/template.html"
 })
 export class MyElement extends HTMLElement {
     @QuerySelectorAll(".child") private _children: HTMLDivElement[];
@@ -505,9 +507,9 @@ import { Component, QuerySelectorAll } from "jail-js/decorators";
 import { QuerySelectorLocation } from "jail-js/enumerations";
 import { IAttachChildren } from "jail-js/interfaces";
 
-@Component({
+@Component<MyElement>({
     tagName: "my-element",
-    templateURL: "path/to/template.html"
+    templateUrl: "path/to/template.html"
 })
 export class MyElement extends HTMLElement implements IAttachChildren {
     @QuerySelectorAll("#child", QuerySelectorLocation.both)
@@ -577,9 +579,9 @@ Finally, some additional attributes are given to help interact with other pieces
 ```Typescript
 import { Component, Attribute } from "jail-js/decorators";
 
-@Component({
+@Component<MyElement>({
     tagName: "parent-element",
-    templateURL: "path/to/template.html"
+    templateUrl: "path/to/template.html"
 })
 export class MyElement extends HTMLElement {
     @Attribute public info;
@@ -598,9 +600,9 @@ export class MyElement extends HTMLElement {
 import { Component, Attribute, ParentComponent, NextSibling, PreviousSibling } from "jail-js/decorators";
 import { ParentElement } from "./parent-element";
 
-@Component({
+@Component<MyElement>({
     tagName: "my-element",
-    templateURL: "path/to/template.html"
+    templateUrl: "path/to/template.html"
 })
 export class MyElement extends HTMLElement {
     @NextSibling private _next: MyElement;
@@ -663,9 +665,9 @@ On top of this, you'll need some additional things in your JavaScript:
 ```Typescript
 import { Component } from "jail-js/decorators";
 
-@Component({
+@Component<MyElement>({
     tagName: "my-element",
-    templateURL: "path/to/template.html"
+    templateUrl: "path/to/template.html",
     options: {
         extends: "input"
     }
