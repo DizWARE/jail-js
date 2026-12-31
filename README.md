@@ -187,7 +187,7 @@ p {
 import { Component, Attributes, Attribute, AttributeChangedListener } from "jail-js/decorators";
 
 /**__dirname isn't available for projects that aren't node based. See web example for how to deal with getting file locations.**/
-@Component({
+@Component<BasicElement>({
     tagName: "basic-element",
     templateUrl: `${__dirname}/basic-element.html`,
     styleUrl: `${__dirname}/basic-element.css`
@@ -300,10 +300,10 @@ First import the pieces you need from the library, write your code, and prosper.
 import { Component, Attribute, QuerySelector, Attributes, AttributeChangedListener } from "jail-js/decorators";
 import { IOnConnected } from "jail-js/interfaces";
 
-@Component({
+@Component<MyElement>({
     tagName: "my-element",
-    templateURL: "path/to/my-element.html",
-    styleURL: "path/to/my-element.css" // or ["path/to/style1.css", "path/to/style2.css"]
+    templateUrl: "path/to/my-element.html",
+    styleUrl: "path/to/my-element.css" // or ["path/to/style1.css", "path/to/style2.css"]
 })
 @Attributes([
     { name: "first-attribute" },
